@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+</head>
+<body>
+    <script src="index1.js"></script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StrangeShop — Oddly Useful Things</title>
+<style>
+  :root {
+    --neon: #00fff0;
+    --dark: #9e2fa8;
+    --muted: #999;
+    --card-bg: #266146;
+  }
+
+  body {
+    font-family: 'Segoe UI', system-ui;
+    background: var(--dark);
+    color: white;
+    margin: 0;
+    padding: 0;
+  }
+
+  header {
+    text-align: center;
+    padding: 24px;
+    background: linear-gradient(90deg, #5e9e7e, #6969da);
+    border-bottom: 2px solid var(--neon);
+  }
+
+  h1 {
+    font-size: 1.8rem;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+
+  .muted {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+
+  .controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+
+  input.search {
+    padding: 10px 14px;
+    border: 1px solid #d67c7c;
+    background: #111;
+    color: white;
+    border-radius: 6px;
+  }
+
+  .tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .tab {
+    background: #0f0d0d;
+    border: 1px solid transparent;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.25s;
+  }
+
+  .tab:hover, .tab.active {
+    border-color: var(--neon);
+    color: var(--neon);
+    transform: translateY(-2px);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+  }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid #1c1131be;
+    border-radius: 10px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: transform 0.2s;
+  }
+
+  .card:hover {
+    transform: translateY(-4px) scale(1.02);
+    border-color: var(--neon);
+  }
+
+  .thumb {
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #4646d3;
+    color: var(--muted);
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-style: italic;
+  }
+
+  .price {
+    font-weight: bold;
+    color: var(--neon);
+  }
+
+  .actions {
+    display: flex;
+    gap: 8px;
+    margin-top: auto;
+  }
+
+  .btn {
+    padding: 8px 10px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    background: var(--neon);
+    color: rgb(156, 46, 132);
+    font-weight: bold;
+  }
+
+  .btn.ghost {
+    background: transparent;
+    border: 1px solid var(--neon);
+    color: var(--neon);
+  }
+
+  .cart-panel {
+    position: fixed;
+    right: 20px;
+    top: 80px;
+    width: 280px;
+    background: var(--card-bg);
+    border: 1px solid var(--neon);
+    border-radius: 10px;
+    padding: 14px;
+    display: none;
+    box-shadow: 0 0 20px rgba(103, 187, 181, 0.2);
+  }
+
+  .cart-item {
+    border-bottom: 1px solid #394e43;
+    padding: 6px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    margin: 40px 0 20px;
+  }
+</style>
+</head>
+<body>
+  <header>
+    <h1>🛸 StrangeShop</h1>
+    <div class="muted">Your stop for oddly useful, strangely cool gadgets.</div>
+  </header>
+
+  <div class="container">
+    <div class="controls">
+      <input id="search" class="search" placeholder="🔍 Find something weird...">
+      <button id="cartBtn" class="btn ghost">🛒 Cart (<span id="cartCount">0</span>)</button>
+    </div>
+
+    <div id="tabs" class="tabs"></div>
+    <div id="grid" class="grid"></div>
+  </div>
+
+  <div id="cartPanel" class="cart-panel">
+    <h3>Your Loot</h3>
+    <div id="cartList"></div>
+    <div style="display:flex;justify-content:space-between;margin-top:10px;">
+      <span>Total:</span> <strong id="cartTotal">$0.00</strong>
+    </div>
+    <div style="display:flex;gap:6px;margin-top:10px;">
+      <button id="closeCart" class="btn ghost">Close</button>
+      <button id="clearCart" class="btn">Clear</button>
+    </div>
+  </div>
+
+  <footer>
+    © 2087 StrangeShop — No refunds on alien tech.
+  </footer>
+
+  <script>
+    const ITEMS = [
+      {id:'w1', category:'Gadgets', title:'Quantum Toothbrush', price:24.99, desc:'Vibrates through dimensions.'},
+      {id:'w2', category:'Gadgets', title:'Zero-Gravity Mug', price:14.5, desc:'Drink in any orientation.'},
+      {id:'f1', category:'Snacks', title:'Neon Noodles', price:9.0, desc:'Glow in the dark, probably safe.'},
+      {id:'f2', category:'Snacks', title:'Cosmic Popcorn', price:7.25, desc:'Tastes like outer space.'},
+      {id:'a1', category:'Apparel', title:'Reversible Cloak of Confusion', price:49.99, desc:'One side stylish, one side chaos.'},
+      {id:'a2', category:'Apparel', title:'Holographic Socks', price:12.0, desc:'Shifts color when judged.'}
+    ];
+
+    const state = {
+      category: 'All',
+      query: '',
+      cart: JSON.parse(localStorage.getItem('strange_cart') || '{"items":{}}')
+    };
+
+    const $ = s => document.querySelector(s);
+    const saveCart = () => localStorage.setItem('strange_cart', JSON.stringify(state.cart));
+
+    function renderTabs(){
+      const cats = ['All', ...new Set(ITEMS.map(i => i.category))];
+      const el = $('#tabs');
+      el.innerHTML = '';
+      cats.forEach(c => {
+        const b = document.createElement('button');
+        b.className = 'tab' + (c===state.category?' active':'');
+        b.textContent = c;
+        b.onclick = () => { state.category=c; renderGrid(); renderTabs(); };
+        el.appendChild(b);
+      });
+    }
+
+    function renderGrid(){
+      const grid = $('#grid');
+      const q = state.query.toLowerCase();
+      const filtered = ITEMS.filter(i => 
+        (state.category==='All' || i.category===state.category) &&
+        (i.title.toLowerCase().includes(q) || i.desc.toLowerCase().includes(q))
+      );
+      grid.innerHTML = filtered.map(i => `
+        <div class="card">
+          <div class="thumb">${i.category}</div>
+          <div><strong>${i.title}</strong><br><span class="muted">${i.desc}</span></div>
+          <div class="price">$${i.price.toFixed(2)}</div>
+          <div class="actions">
+            <button class="btn" onclick="addToCart('${i.id}')">Add</button>
+            <button class="btn ghost" onclick="alert('${i.title}\\n\\n${i.desc}')">Info</button>
+          </div>
+        </div>
+      `).join('') || '<div class="muted">Nothing weird found.</div>';
+    }
+
+    function addToCart(id){
+      if(!state.cart.items[id]) state.cart.items[id] = {qty:0};
+      state.cart.items[id].qty++;
+      saveCart();
+      renderCart();
+    }
+
+    function renderCart(){
+      const list = $('#cartList');
+      const ids = Object.keys(state.cart.items);
+      if(ids.length===0){ list.innerHTML = '<div class="muted">Empty cart.</div>'; $('#cartTotal').textContent='$0.00'; $('#cartCount').textContent=0; return; }
+      let total=0;
+      list.innerHTML = ids.map(id=>{
+        const item=ITEMS.find(i=>i.id===id);
+        const qty=state.cart.items[id].qty;
+        total+=item.price*qty;
+        return `<div class="cart-item">
+          <span>${item.title} ×${qty}</span>
+          <button class="btn ghost" onclick="removeFromCart('${id}')">–</button>
+        </div>`;
+      }).join('');
+      $('#cartTotal').textContent = '$'+total.toFixed(2);
+      $('#cartCount').textContent = ids.reduce((a,i)=>a+state.cart.items[i].qty,0);
+    }
+
+    function removeFromCart(id){
+      if(!state.cart.items[id]) return;
+      if(--state.cart.items[id].qty <= 0) delete state.cart.items[id];
+      saveCart();
+      renderCart();
+    }
+
+    $('#search').oninput = e => {state.query=e.target.value; renderGrid();};
+    $('#cartBtn').onclick = ()=> $('#cartPanel').style.display = 'block';
+    $('#closeCart').onclick = ()=> $('#cartPanel').style.display = 'none';
+    $('#clearCart').onclick = ()=> {if(confirm('Clear everything?')){state.cart={items:{}};saveCart();renderCart();}};
+
+    renderTabs(); renderGrid(); renderCart();
+  </script>
+</body>
+</html>

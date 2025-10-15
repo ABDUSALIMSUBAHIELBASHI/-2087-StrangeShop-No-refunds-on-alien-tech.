@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Multi-Color Theme Switcher</title>
+
+  <style>
+
+    :root {
+      --bg-color: #1aaa3e;
+      --text-color: #002b5b;
+      --button-bg: white;
+      --button-hover: #da1e1e;
+      --font-main: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      font-family: var(--font-main);
+      text-align: center;
+      padding: 60px;
+      transition: background-color 0.4s, color 0.4s;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    p {
+      margin-bottom: 30px;
+      font-size: 1.1rem;
+    }
+
+    button {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      background: var(--button-bg);
+      color: var(--text-color);
+      font-weight: bold;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+      transition: backgroun 0.3s, transform 0.2s;
+    }
+
+    button:hover {
+      background: var(--button-hover);
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+    <link rel="stylesheet" href="i.css">
+<script src="index.js"></script>
+  <h1 id="title" data-username="Alex">Welcome!</h1>
+  <p>Click below to switch between colorful themes <br>whatsp+25039390715<br>salimabdu759@gmail.com
+  <button id="themeBtn">Change Theme</button>
+  <script>
+    const title = document.getElementById("title");
+    const button = document.getElementById("themeBtn");
+    const root = document.querySelector(':root');
+    const username = title.dataset.username;
+    title.textContent = `Hello, ${username}!`;
+    const themes = [
+      { bg: "#f0f8ff", text: "#002b5b", btn: "white", hover: "#e0e0e0" }, 
+      { bg: "#e8f5e9", text: "#1b5e20", btn: "#c8e6c9", hover: "#a5d6a7" }, 
+      { bg: "#fff0f6", text: "#880e4f", btn: "#f8bbd0", hover: "#f48fb1" }, 
+      { bg: "#fff3e0", text: "#e65100", btn: "#ffe0b2", hover: "#ffcc80" }, 
+      { bg: "#ede7f6", text: "#311b92", btn: "#d1c4e9", hover: "#b39ddb" }, 
+      { bg: "#1e1e1e", text: "#ffffff", btn: "#333333", hover: "#555555" }  
+    ];
+    let currentTheme = 0;
+    function applyTheme(index) {
+      const t = themes[index];
+      root.style.setProperty('--bg-color', t.bg);
+      root.style.setProperty('--text-color', t.text);
+      root.style.setProperty('--button-bg', t.btn);
+      root.style.setProperty('--button-hover', t.hover);
+    }
+
+    button.addEventListener('click', () => {
+      currentTheme = (currentTheme + 1) % themes.length;
+      applyTheme(currentTheme);
+    });
+  </script>
+</body>
+</html>
